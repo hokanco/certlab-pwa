@@ -2020,9 +2020,9 @@
         <span class="brand-text">
           <span class="brand-title-row">
             <span class="brand-title">CertLab</span>
-            <span class="version-badge" id="app-version">v1.1.0</span>
+            <span class="version-badge" id="app-version">v1.2.0</span>
           </span>
-          <span class="brand-sub">認定資格 学習ダッシュボード ・ 更新: <span id="app-updated-at">2026/12/31 00:21 JST</span></span>
+          <span class="brand-sub">認定資格 学習ダッシュボード ・ 更新: <span id="app-updated-at">2026/12/31 00:27 JST</span></span>
         </span>
       </button>
 
@@ -3162,7 +3162,8 @@
               "長期保管かつ滅多にアクセスしないデータは Archive ストレージが最安。",
               "FinOps は「開発・財務・運用が協力してクラウド価値を最大化する文化・実践」。"
             ]
-          }
+          },
+          {"id": "cdl-lec-3", "chapter": "第3章（G-gen対策）", "title": "G-gen 出題傾向・学習ロードマップ＆重要領域", "duration": "目安 7分", "relatedCategory": "クラウド基礎・DX", "summary": "G-gen Tech Blog の試験対策マニュアルに基づく全体像。まずはIT基礎と公式試験ガイドで範囲を掴み、公式模擬試験でギャップを特定して復習する流れが最短ルートです。", "concepts": [{"title": "DX・データ・AIの3本柱", "body": "クラウドの基本価値に加え、データドリブン文化（スマートアナリティクス）とGoogle CloudのAIサービス（TPUとGPUの違い含む）が頻出です。"}, {"title": "インフラ & アプリモダナイズ", "body": "リフト＆シフトとリファクタリング、サーバーレス活用、APIによるシステム連携価値をビジネス視点で整理します。"}, {"title": "セキュリティと運用信頼性", "body": "共同責任モデル・IAM・ゼロトラスト・バックアップ/DRの役割分担を平易なケースで判断できるようにします。"}, {"title": "効率的な学習順序", "body": "①IT基礎知識 → ②公式試験ガイド → ③関連書籍 → ④公式模擬試験 → ⑤ギャップ再学習 の5ステップが推奨です。"}], "examTips": ["非エンジニアでも合格可能だが、TPU/GPU・API価値・サーバーレスなどの基本用語は正確に区別する。", "迷ったら「運用負担を減らしビジネス価値・俊敏性を高める」フルマネージド選択肢を優先する。"], "refUrl": "https://blog.g-gen.co.jp/entry/cloud-digital-leader"}
         ],
         questions: [
           { id: "cdl-q1", category: "クラウド基礎・DX", question: "初期設備投資（CapEx）を抑えつつ、OSパッチ適用やサーバー管理をGoogle Cloudに任せてコンテナアプリを実行したい場合に最適なサービスはどれですか？", choices: ["Compute Engine（単一VM）", "Cloud Run", "Bare Metal Solution", "自社データセンター拡張"], answerIndex: 1, explanation: "Cloud Run はフルマネージドのサーバーレス実行環境であり、OS管理やスケーリングを意識せず従量課金でコンテナを実行できます。", keyPoint: "運用負荷最小のコンテナ実行＝Cloud Run。" },
@@ -3215,7 +3216,8 @@
             examTips: [
               "重要業務・法務・医療などの意思決定では必ず Human-in-the-Loop を組み込む。"
             ]
-          }
+          },
+          {"id": "gal-lec-3", "chapter": "第3章（G-gen対策）", "title": "G-gen 出題傾向：エージェント・Vertex AI・Gemini連携", "duration": "目安 7分", "relatedCategory": "生成AI基礎・戦略", "summary": "G-gen 試験対策マニュアルが強調する重要領域：基盤モデルの基礎、生成AIソリューションのレイヤー構造、AIエージェントの仕組み（ツール・推論ループ）、Vertex AI 製品群の整理です。", "concepts": [{"title": "生成AIソリューションのレイヤー", "body": "基盤インフラ（GPU/TPU）→ 基盤モデル → プラットフォーム（Vertex AI）→ エージェント/アプリ層の役割を押さえます。"}, {"title": "エージェントと推論ループ", "body": "単なるチャットと異なり、目標に向けてツールを呼び出しながら推論ループを回すのがAIエージェントの特徴です。"}, {"title": "Vertex AI 主要機能", "body": "Model Garden（モデル選定）・Model Registry（版管理）・Vertex AI Search（検索基盤）・Pipelines の役割を区別します。"}, {"title": "Gemini と関連サービス", "body": "Gemini for Google Workspace などビジネス現場での生産性向上ユースケースも頻出です。"}], "examTips": ["データタイプ（構造化/非構造化）と学習方法（事前学習/ファインチューニング/RAG）の使い分けを整理する。"], "refUrl": "https://blog.g-gen.co.jp/entry/generative-ai-leader-exam"}
         ],
         questions: [
           { id: "gal-q1", category: "生成AI基礎・戦略", question: "毎週更新される社内FAQを根拠にチャットボットへ正確な回答と出典を示させたい場合、最も適切で低コストなアプローチはどれですか？", choices: ["毎週ゼロから基盤モデルを事前学習する", "RAG（検索拡張生成）によるグラウンディング", "温度パラメータを2.0に設定する", "ファインチューニングのみで全FAQを暗記させる"], answerIndex: 1, explanation: "頻繁に更新される最新情報や出典提示には、外部検索結果をプロンプトに与えるRAGが最も効果的で運用コストも抑えられます。", keyPoint: "最新情報・根拠提示＝RAG。" },
@@ -3267,7 +3269,8 @@
             examTips: [
               "デフォルトでGCE VMから取得できない「メモリ・ディスク使用率」には Ops Agent をインストールする。"
             ]
-          }
+          },
+          {"id": "ace-lec-3", "chapter": "第3章（G-gen対策）", "title": "G-gen 出題傾向：リソース階層・IAM鉄則・VPC基礎", "duration": "目安 8分", "relatedCategory": "IAM・プロジェクト管理", "summary": "G-gen 試験対策マニュアルの最重要チェックポイント。「IAMは個人でなくグループに付与」「リソース階層と組織ポリシー」「VPC/サブネットと限定公開のGoogleアクセス」が頻出です。", "concepts": [{"title": "リソース階層 & API有効化", "body": "組織・フォルダ・プロジェクトの継承関係、およびプロジェクト単位でのAPI有効化・課金アカウント連携を確実に押さえます。"}, {"title": "IAMはグループに付与", "body": "個別アカウントではなくGoogleグループ単位でロールを付与し、基本ロールではなく事前定義ロールで最小権限を徹底します。"}, {"title": "VPC / FW / 限定公開アクセス", "body": "セグメント（サブネット）、ファイアウォールルール、外部IPなしでGoogle APIへ届く限定公開のGoogleアクセスが定番です。"}, {"title": "ディスク・購入オプション", "body": "GCEの永続ディスク・スナップショットによるバックアップ/リストア、Spot VMやCUDの使い分けを押さえます。"}], "examTips": ["CLI（gcloud）の基本操作（プロジェクト切替・IAM付与・GKE認証情報取得など）は実務イメージとセットで覚える。"], "refUrl": "https://blog.g-gen.co.jp/entry/associate-cloud-engineer"}
         ],
         questions: [
           { id: "ace-q1", category: "IAM・プロジェクト管理", question: "Compute Engine 上のアプリに Cloud Storage の特定バケットの読み取り権限だけを与えたい場合の最適な方法はどれですか？", choices: ["プロジェクト全体の Editor ロールをデフォルトSAに付与する", "専用サービスアカウントを作成し、対象バケットに Storage Object Viewer のみ付与してVMにアタッチする", "オーナーのJSONキーをソースコードに埋め込む", "バケットを一般公開（allUsers）にする"], answerIndex: 1, explanation: "最小権限の原則に基づき、専用サービスアカウントに対象リソーススコープの読み取りロール（roles/storage.objectViewer）のみ付与します。", keyPoint: "専用SA ＋ バケットスコープ ＋ 読み取り専用ロール。" },
@@ -3319,7 +3322,8 @@
             examTips: [
               "BigQuery で `SELECT *` はスキャン課金が増えるため、必要列のみ指定＋パーティション絞り込みを行う。"
             ]
-          }
+          },
+          {"id": "adp-lec-3", "chapter": "第3章（G-gen対策）", "title": "G-gen 出題傾向：ETL/ELT・BigQuery JSON/ML・共有", "duration": "目安 8分", "relatedCategory": "パイプライン・変換", "summary": "G-gen 試験対策マニュアルに基づく頻出ポイント。ETL/ELTツール選定（Cloud Data Fusion含む）、BigQueryのJSON型・外部テーブル・ウィンドウ関数・コネクテッドシート、BigQuery MLのスキュー/ドリフトを押さえます。", "concepts": [{"title": "ETL/ELT とマネージド選択", "body": "オープンソース運用かフルマネージドか（Cloud Data Fusion・Dataflow・Dataform）を要件で判断します。"}, {"title": "BigQuery 実践機能", "body": "半構造化データ（JSON型）・外部テーブル・ウィンドウ関数・スプレッドシート連携（コネクテッドシート）が頻出です。"}, {"title": "承認されたビュー & 暗号化", "body": "元テーブルを直接公開せず安全に共有する承認済みビューと、透過的暗号化・列レベル制御を理解します。"}, {"title": "BigQuery ML とモデル劣化", "body": "組み込みモデルの使い分けに加え、本番運用で発生する学習/推論時のスキュー（Skew）とドリフト（Drift）を区別します。"}], "examTips": ["学習時と推論時のデータ分布差＝スキュー、時間経過による本番データの変化＝ドリフト。"], "refUrl": "https://blog.g-gen.co.jp/entry/associate-data-practitioner-exam"}
         ],
         questions: [
           { id: "adp-q1", category: "パイプライン・変換", question: "BigQuery にロード済みの生データを SQL ベースで変換し、依存関係管理・データ品質アサーション・Gitバージョン管理を行いたい場合の最適ツールはどれですか？", choices: ["Dataform", "Cloud Armor", "Memorystore", "Cloud NAT"], answerIndex: 0, explanation: "Dataform は BigQuery 向けのSQLXベースELT開発・オーケストレーションツールで、Git連携とアサーション（品質テスト）を備えています。", keyPoint: "BigQuery内SQL変換・Git管理＝Dataform。" },
@@ -3371,7 +3375,8 @@
             examTips: [
               "退職者のファイル散逸・消失防止にはマイドライブではなく「共有ドライブ」を使う。"
             ]
-          }
+          },
+          {"id": "gwa-lec-3", "chapter": "第3章（G-gen対策）", "title": "G-gen 出題傾向：動的グループ・コンテキストアウェア・Vault", "duration": "目安 8分", "relatedCategory": "セキュリティ・メール・DLP", "summary": "G-gen 試験対策マニュアルの頻出論点。アーカイブユーザーライセンス・動的グループ・コンテキストアウェアアクセス・セキュリティ調査ツール・メール検疫まで網羅します。", "concepts": [{"title": "ライセンス & グループ運用", "body": "退職者データ保持はアーカイブユーザーライセンス（AU）。属性連動は動的グループ、共有受信箱は共同トレイを活用します。"}, {"title": "コンテキストアウェア & 調査", "body": "IP・デバイス状態・国に応じたアクセス制御（CAA）、セキュリティセンター／調査ツールでのインシデント特定が頻出です。"}, {"title": "メール経路 & 検疫", "body": "MXレコード設定、添付ファイルの検疫、スパムの偽陽性（誤判定）へのホワイトリスト/再分類対応を押さえます。"}, {"title": "エンドポイント管理", "body": "モバイルエンドポイント管理やChromeブラウザ管理、アクティビティルールによる自動監視も出題対象です。"}], "examTips": ["Google Vaultの「リティゲーションホールド（訴訟ホールド）」はユーザー削除後も保持ルールより優先して保全される。"], "refUrl": "https://blog.g-gen.co.jp/entry/associate-google-workspace-administrator-exam"}
         ],
         questions: [
           { id: "gwa-q1", category: "ID・管理コンソール", question: "営業部OU全体に特定の外部アプリを禁止したまま、異なる複数のOUに所属するプロジェクトメンバー5名だけに許可したい場合の最適手法はどれですか？", choices: ["5名全員を特権管理者にする", "アクセスグループを作成して5名を追加し、そのグループに許可ポリシーを設定する", "組織全体の制限を解除する", "ドメインを5つに分割する"], answerIndex: 1, explanation: "ユーザーは1つのOUにしか所属できませんが、グループには複数所属できるため、OUを跨ぐ例外設定にはアクセスグループが最適です。", keyPoint: "OU跨ぎの例外設定＝アクセスグループ。" },
@@ -3423,7 +3428,8 @@
             examTips: [
               "データレジデンシー（国内保管要件）がある場合は「組織ポリシーのロケーション制限」を併用する。"
             ]
-          }
+          },
+          {"id": "pca-lec-3", "chapter": "第3章（G-gen対策）", "title": "G-gen 出題傾向：ケーススタディ・SDT・GKE認証", "duration": "目安 9分", "relatedCategory": "移行・セキュリティ設計", "summary": "G-gen 試験対策マニュアルが強調する合格の鍵：公式ケーススタディの事前読解、組織ポリシーとIAM、GKEからのGoogle API認証（Workload Identity）、データ基盤とCloud SQL/App Engine選定です。", "concepts": [{"title": "ケーススタディ攻略法", "body": "要件・制約・既存構成・目標（ビジネス要件＋技術要件）を整理しておくと、本番のケース問題で即座に選択肢を絞れます。"}, {"title": "ガバナンス & 観測", "body": "組織ポリシー・IAM・Cloud Monitoring / Logging・Network Intelligence Center・Sensitive Data Protection の連携が定番です。"}, {"title": "GKE セキュリティ & 認証", "body": "GKEからGoogle APIへは静的キーを使わずWorkload Identityで認証し、安全なデプロイとコンテナ保護を徹底します。"}, {"title": "データ分析基盤の選定", "body": "トランザクション（Cloud SQL/Spanner）と分析（BigQuery）、バッチ/ストリームの要件から最適サービスを導きます。"}], "examTips": ["設計問題では「技術的にできるか」だけでなく「ケースのコスト・法規制・運用人数要件に合うか」で最終判断する。"], "refUrl": "https://blog.g-gen.co.jp/entry/professional-cloud-architect"}
         ],
         questions: [
           { id: "pca-q1", category: "可用性・DR設計", question: "世界3大陸のユーザーに対して強い整合性を保ったトランザクション処理と、99.999%のSLAを提供するリレーショナルデータベースはどれですか？", choices: ["Cloud SQL（シングルゾーン）", "Cloud Spanner（マルチリージョン）", "Cloud Storage", "Memorystore"], answerIndex: 1, explanation: "Cloud Spanner はTrueTimeによりグローバル分散環境でも強い外部整合性と水平スケール・99.999%可用性を提供します。", keyPoint: "グローバル水平スケール＋強整合性RDB＝Spanner。" },
@@ -3475,7 +3481,8 @@
             examTips: [
               "本番環境のコンテナイメージはタグ `latest` ではなくダイジェストまたは不変バージョンで指定する。"
             ]
-          }
+          },
+          {"id": "pcd-lec-3", "chapter": "第3章（G-gen対策）", "title": "G-gen 出題傾向：Cloud Run・GKE・Service Mesh・Pod運用", "duration": "目安 9分", "relatedCategory": "CI/CD・可観測性", "summary": "G-gen 試験対策マニュアル（全60見出し）の要点。Cloud Run（Dockerfile無しデプロイ/トラフィック分割）、GKE（Network/Authorization Policy・Spot Pod）、Cloud Service Mesh の使い分けが厚く問われます。", "concepts": [{"title": "Cloud Run 実践機能", "body": "Dockerfile無しでのソースデプロイ（Buildpacks）、トラフィック分割、Cloud Run functions との使い分けを押さえます。"}, {"title": "GKE 通信・認可・コスト", "body": "Serviceリソース、クラスタ外公開、Network Policy と Authorization Policy、Podライフサイクル、Spot Pod 活用が頻出です。"}, {"title": "認証情報 & Workload Identity", "body": "サービスアカウントキーのJSON配布を避け、GKE等から安全にGoogle APIを呼ぶWorkload Identityを採用します。"}, {"title": "Cloud Service Mesh", "body": "マイクロサービス間のmTLS・トラフィック制御・可観測性をアプリコード変更なしで実現します。"}], "examTips": ["Cloud Run と Cloud Run functions の選択では、単一イベント関数か汎用HTTPコンテナ/複数ルートかで見分ける。"], "refUrl": "https://blog.g-gen.co.jp/entry/professional-cloud-developer"}
         ],
         questions: [
           { id: "pcd-q1", category: "アプリ設計・連携", question: "外部決済APIのレート制限を超えないよう、非同期HTTPリクエストの送信レートを制御しつつ確実にリトライしたい場合に最適なサービスはどれですか？", choices: ["Cloud Tasks", "Cloud CDN", "Cloud DNS", "Filestore"], answerIndex: 0, explanation: "Cloud Tasks はターゲット単位の最大ディスパッチレート制御・リトライ設定・遅延実行を備えたマネージドタスクキューです。", keyPoint: "レート制御付き非同期HTTP実行＝Cloud Tasks。" },
@@ -3527,7 +3534,8 @@
             examTips: [
               "障害時はまず原因究明より「ロールバック・トラフィック切り戻しによるMTTR短縮」を優先する。"
             ]
-          }
+          },
+          {"id": "pdo-lec-3", "chapter": "第3章（G-gen対策）", "title": "G-gen 出題傾向：SRE本・ログ保護・Profiler/Trace・CD", "duration": "目安 9分", "relatedCategory": "SRE・信頼性", "summary": "G-gen 試験対策マニュアルの最重要ポイント。SRE本（エラーバジェット/ポストモーテム/トイル削減）、OpenTelemetry・Cloud Trace・Cloud Profiler の使い分け、ログフィールド保護とCI/CDサプライチェーン防御です。", "concepts": [{"title": "SRE の実践ループ", "body": "SLI/SLO定義・エラーバジェット・エンドポイント監視・インシデント対応・非難のないポストモーテム・トイル削減を一貫して問います。"}, {"title": "可観測性ツールの使い分け", "body": "分散遅延はCloud Trace、CPU/メモリ消費関数の特定はCloud Profiler、ログ検索・監査・機密マスクはCloud Logging（ログフィールド保護）。"}, {"title": "CI/CD セキュリティ", "body": "Cloud Build・Artifact Registry・Cloud Deploy・Binary Authorization を組み合わせて未署名イメージの本番混入を防止します。"}, {"title": "構成管理の標準化", "body": "Terraform 等のIaCで本番・検証環境の構成ドリフトを防ぎ、ロールバック可能なリリースを自動化します。"}], "examTips": ["「どの関数がCPUやメモリを食っているか」→ Cloud Profiler、「どのサービス間通信が遅いか」→ Cloud Trace。"], "refUrl": "https://blog.g-gen.co.jp/entry/professional-cloud-devops-engineer"}
         ],
         questions: [
           { id: "pdo-q1", category: "SRE・信頼性", question: "SLOが99.9%のサービスで新機能のリリース頻度が上がり、今月のエラーバジェットがすべて消費されました。SREの原則として最も適切な対応はどれですか？", choices: ["SLOをこっそり90%に引き下げて開発を続ける", "新規機能リリースを一時凍結し、信頼性改善・テスト強化・バグ修正に優先投資する", "監視アラートをすべて無効化する", "障害を起こした担当者を厳重処分する"], answerIndex: 1, explanation: "エラーバジェット枯渇時は、開発速度よりも信頼性回復を優先し、テスト・自動化・冗長化へリソースを振り向けるのがSREの基本です。", keyPoint: "エラーバジェット枯渇＝リリース凍結＆信頼性投資。" },
@@ -3579,7 +3587,8 @@
             examTips: [
               "データ暗号鍵のローテーション・失効権限だけ顧客で握りたい場合は CMEK が第一選択。"
             ]
-          }
+          },
+          {"id": "pcse-lec-3", "chapter": "第3章（G-gen対策）", "title": "G-gen 出題傾向：エンベロープ暗号化・SDP・Confidential Computing", "duration": "目安 9分", "relatedCategory": "暗号化・ガバナンス", "summary": "G-gen 試験対策マニュアルで重視される要点。アカウント連携/プロビジョニング、Cloud KMSのエンベロープ暗号化、Sensitive Data Protection、Confidential Computing、Cloud IDS/Armor の使い分けを整理します。", "concepts": [{"title": "エンベロープ暗号化 & KMS", "body": "データ暗号化鍵（DEK）で実データを暗号化し、そのDEKをCloud KMSの鍵暗号化鍵（KEK）で保護する標準方式です。"}, {"title": "Confidential Computing", "body": "保存時・通信時だけでなく「メモリ上で処理中（In-use）」のデータもハードウェア隔離で暗号化保護します。"}, {"title": "Sensitive Data Protection", "body": "PII（個人情報）の自動発見・分類・マスキング・トークン化により、ログやデータ基盤での漏洩リスクを低減します。"}, {"title": "Cloud Armor vs Cloud IDS", "body": "外部WebアプリへのDDoS/WAF防御はCloud Armor、VPC内部トラフィックの侵入検知（IDS）はCloud IDS。"}], "examTips": ["「使用中（メモリ上）のデータ保護」＝Confidential Computing、「DEKをKEKで保護」＝エンベロープ暗号化。"], "refUrl": "https://blog.g-gen.co.jp/entry/professional-cloud-security-engineer"}
         ],
         questions: [
           { id: "pcse-q1", category: "境界・ネットワーク防御", question: "正規のIAM認証情報を持つアカウントが漏洩した場合でも、社内 BigQuery や Cloud Storage から許可されていない外部プロジェクトへデータが持ち出されないよう防ぐサービスはどれですか？", choices: ["Cloud CDN", "VPC Service Controls", "Cloud DNS", "Cloud Scheduler"], answerIndex: 1, explanation: "VPC Service Controls はマネージドAPI周囲にサービス境界を作り、認証情報が漏れても境界外へのデータ流出（Data Exfiltration）を遮断します。", keyPoint: "マネージドAPIのデータ持ち出し防止＝VPC Service Controls。" },
@@ -3631,7 +3640,8 @@
             examTips: [
               "高影響な自動封じ込め（本番サーバー隔離等）は、条件次第で人間承認ステップを入れる。"
             ]
-          }
+          },
+          {"id": "pcsoe-lec-3", "chapter": "第3章（G-gen対策）", "title": "G-gen 出題傾向：CNAPP・MITRE ATT&CK・サイレントソース検知", "duration": "目安 9分", "relatedCategory": "SIEM・脅威検知", "summary": "G-gen 試験対策マニュアル（PSOE）の頻出領域。SIEM/SOAR/CNAPPの役割分担、SCC、Mandiant / Google Threat Intelligence（GTI）、MITRE ATT&CK 脅威ハンティング、サイレントソース検知を押さえます。", "concepts": [{"title": "SIEM / SOAR / CNAPP", "body": "ログ統合検知＝SIEM（Google SecOps）、対応自動化＝SOAR、クラウド posture/脆弱性/脅威保護＝CNAPP（SCC）。"}, {"title": "脅威インテリジェンス (GTI)", "body": "Mandiantの知見・VirusTotal・Actor/IoC情報を組み合わせて、攻撃者の戦術・技術（MITRE ATT&CK）に基づくハンティングを行います。"}, {"title": "サイレントソース検知", "body": "特定のログ送信元が突然停止したこと（攻撃者による無効化や障害）を早期検知する重要な運用機能です。"}, {"title": "レトロハンティング", "body": "新たに判明したIoCや検知ルールを過去の蓄積ログへ遡及適用し、過去の侵害有無を調査します。"}], "examTips": ["「ログが届かなくなった異常」はサイレントソース検知（Silent Source Detection）で発見する。"], "refUrl": "https://blog.g-gen.co.jp/entry/professional-security-operations-engineer-exam"}
         ],
         questions: [
           { id: "pcsoe-q1", category: "SIEM・脅威検知", question: "Google SecOps（旧Chronicle）で、新たに作成した YARA-L 検知ルールを過去の蓄積ログに対して遡及実行し、過去の侵害痕跡や誤検知率を検証する機能はどれですか？", choices: ["Retrohunt", "Cloud CDN", "BigQuery Transfer", "Artifact Registry"], answerIndex: 0, explanation: "Retrohunt を使うと新規・修正した YARA-L ルールを過去の履歴データ全体へ適用し、脅威の発見や誤検知チューニングが可能です。", keyPoint: "過去ログへの検知ルール遡及適用＝Retrohunt。" },
@@ -3683,7 +3693,8 @@
             examTips: [
               "データパイプラインの異常値・形式違反データはサイレント破棄せず、DLQへ退避＋アラート発報する。"
             ]
-          }
+          },
+          {"id": "pde-lec-3", "chapter": "第3章（G-gen対策）", "title": "G-gen 出題傾向：BigLake・ターボレプリケーション・Dataplex", "duration": "目安 9分", "relatedCategory": "ML・信頼性・運用", "summary": "G-gen 試験対策マニュアルの頻出ポイント。組織/IAM・個人情報保護・VPC-SC、BigLakeテーブルによる統合ガバナンス、GCSターボレプリケーション、Dataplex Universal Catalog を押さえます。", "concepts": [{"title": "外部テーブル & BigLake", "body": "GCSや他クラウド上のデータを移動せずBigQueryからクエリしつつ、BigLakeで細粒度の権限制御を適用します。"}, {"title": "ターボレプリケーション", "body": "デュアルリージョン Cloud Storage 間で15分RPOを目標に非同期レプリケーションを行うDR機能です。"}, {"title": "Dataplex Universal Catalog", "body": "データ資産の発見・メタデータ・権限管理・データ品質・リネージを組織全体で一元統制します。"}, {"title": "VPC-SC と個人情報保護", "body": "機密データ分析基盤ではVPC Service Controlsで持ち出しを防ぎ、Sensitive Data ProtectionでPIIを匿名化します。"}], "examTips": ["GCSデュアルリージョンで厳格な15分RPOが必要→ターボレプリケーション。GCS上データの細粒度認可→BigLake。"], "refUrl": "https://blog.g-gen.co.jp/entry/professional-data-engineer"}
         ],
         questions: [
           { id: "pde-q1", category: "データ処理・DWH", question: "毎秒数十万件届くIoTセンサーデータを10ミリ秒未満のレイテンシで書き込み・範囲検索したい場合の最適データベースはどれですか？", choices: ["BigQuery", "Cloud Bigtable", "Cloud SQL", "Cloud Storage"], answerIndex: 1, explanation: "Bigtable はペタバイト級・高書き込み・超低遅延（数ms）に特化したNoSQLワイドカラムDBでIoT時系列に最適です。", keyPoint: "高書き込み・超低遅延IoT時系列＝Bigtable。" },
@@ -3735,7 +3746,8 @@
             examTips: [
               "HA（高可用性）インスタンスはフェイルオーバー待機用であり、読み取り負荷分散にはリードレプリカが必要。"
             ]
-          }
+          },
+          {"id": "pcdb-lec-3", "chapter": "第3章（G-gen対策）", "title": "G-gen 出題傾向：HA/フェイルオーバー・リードレプリカ・保守運用", "duration": "目安 9分", "relatedCategory": "移行・HA/DR運用", "summary": "G-gen 試験対策マニュアルで厚く解説されるCloud SQL/Spannerの実運用論点。HA構成とフェイルバック、リードレプリカの非同期同期改善、メンテナンスウインドウ、スペック変更を整理します。", "concepts": [{"title": "HA 構成とフェイルオーバー", "body": "リージョンHAへの変更・自動フェイルオーバーの挙動、障害復旧後の元の構成へ戻すフェイルバック手順を押さえます。"}, {"title": "リードレプリカ同期改善", "body": "非同期レプリケーション遅延（レプリカラグ）に対し、クエリ最適化・インスタンス増強・インデックス見直しで対処します。"}, {"title": "保守・スペック変更", "body": "メンテナンスウインドウの設定により影響の少ない時間帯へ更新を寄せ、停止時間を最小化します。"}, {"title": "接続・暗号化・バックアップ", "body": "Cloud SQL Auth Proxy による安全なIAM認証接続、CMEK暗号化、PITR（ポイントインタイムリカバリ）を組み合わせます。"}], "examTips": ["Cloud SQL の誤削除や論理障害からの特定時点復旧には「自動バックアップ＋バイナリログ/WAL（PITR）」が必須。"], "refUrl": "https://blog.g-gen.co.jp/entry/professional-cloud-database-engineer"}
         ],
         questions: [
           { id: "pcdb-q1", category: "DB選定・アーキテクチャ", question: "既存の PostgreSQL アプリコードを最小限の変更で維持しつつ、トランザクション性能とリアルタイム分析性能（HTAP）を飛躍的に高めたい場合に最適なDBはどれですか？", choices: ["AlloyDB for PostgreSQL", "Cloud Storage", "Cloud DNS", "Datastore"], answerIndex: 0, explanation: "AlloyDB はPostgreSQL完全互換でありながら、独自ストレージ層とカラムナエンジンにより高速なOLTP＋分析を実現します。", keyPoint: "PG完全互換＋高性能・HTAP＝AlloyDB。" },
@@ -3787,7 +3799,8 @@
             examTips: [
               "設定ミスで通信が通らない時の最速原因特定には Connectivity Tests を最初に検討する。"
             ]
-          }
+          },
+          {"id": "pcne-lec-3", "chapter": "第3章（G-gen対策）", "title": "G-gen 出題傾向：PSC・ポリシーベースルート・FQDN FW", "duration": "目安 9分", "relatedCategory": "LB・セキュリティ・観測", "summary": "G-gen 試験対策マニュアルの難関頻出トピック。カスタムルート広報、Private Service Connect（PSC）、ポリシーベースのルート、スター/メッシュトポロジ、FQDNオブジェクトとFW評価順を押さえます。", "concepts": [{"title": "PSC（Private Service Connect）", "body": "IPアドレス重複を気にせず、内部プライベートIPからGoogle APIや他プロジェクト/SaaSサービスへ安全に接続します。"}, {"title": "カスタムルート広報 & 経路交換", "body": "VPCピアリング間でカスタムルートを共有する際のインポート/エクスポート設定、Cloud Routerでの動的広報を制御します。"}, {"title": "ポリシーベースルート", "body": "宛先IPだけでなく送信元IP・プロトコル等の条件で特定のアプライアンスや経路へトラフィックを誘導します。"}, {"title": "FQDN オブジェクト & FW評価順", "body": "ファイアウォールポリシーでは階層評価順（組織→フォルダ→VPC）、優先度番号、ターゲットタグ/SA指定を正確に追います。"}], "examTips": ["IP空間が重複している相手VPCのマネージドサービスを安全に公開・消費したい場合は Private Service Connect（PSC）を選ぶ。"], "refUrl": "https://blog.g-gen.co.jp/entry/professional-cloud-network-engineer"}
         ],
         questions: [
           { id: "pcne-q1", category: "VPC・ハイブリッド接続", question: "外部IPアドレスを持たない Compute Engine VM から、インターネットへ出ずに Cloud Storage や BigQuery などの Google API へアクセスさせる機能はどれですか？", choices: ["Cloud NAT", "Private Google Access（限定公開のGoogleアクセス）", "Cloud CDN", "Packet Mirroring"], answerIndex: 1, explanation: "サブネットで Private Google Access を有効にすると、プライベートIPのみのVMがGoogleの内部経路でGoogle APIへ到達できます。", keyPoint: "内部VM→Google API＝Private Google Access。" },
@@ -5467,6 +5480,7 @@
 
               ${tableHtml}
               ${tipsHtml}
+              ${current.refUrl ? `<div style="margin-top:2px;"><a class="ref-doc-link" href="${escapeHtml(current.refUrl)}" target="_blank" rel="noopener noreferrer">📚 参考: G-gen 試験対策マニュアルを開く ↗</a></div>` : ""}
 
               <div class="question-footer" style="margin-top:4px;">
                 <div style="display:flex;gap:8px;flex-wrap:wrap;">
