@@ -191,9 +191,32 @@
       letter-spacing: 0.01em;
     }
 
+    .brand-title-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .version-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 1px 6px;
+      border-radius: var(--radius-pill);
+      background: var(--accent-soft);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: var(--accent);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      line-height: 1.4;
+      letter-spacing: 0.02em;
+    }
+
     .brand-sub {
       font-size: 11px;
       color: var(--text-muted);
+      line-height: 1.35;
     }
 
     .header-actions {
@@ -1995,8 +2018,11 @@
       <button type="button" class="brand" id="btn-brand-home" aria-label="CertLab ホームへ戻る">
         <span class="brand-mark" aria-hidden="true">C</span>
         <span class="brand-text">
-          <span class="brand-title">CertLab</span>
-          <span class="brand-sub">認定資格 学習ダッシュボード</span>
+          <span class="brand-title-row">
+            <span class="brand-title">CertLab</span>
+            <span class="version-badge" id="app-version">v1.1.0</span>
+          </span>
+          <span class="brand-sub">認定資格 学習ダッシュボード ・ 更新: <span id="app-updated-at">2026/12/31 00:21 JST</span></span>
         </span>
       </button>
 
