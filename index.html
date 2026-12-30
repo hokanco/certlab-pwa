@@ -2020,9 +2020,9 @@
         <span class="brand-text">
           <span class="brand-title-row">
             <span class="brand-title">CertLab</span>
-            <span class="version-badge" id="app-version">v1.2.0</span>
+            <span class="version-badge" id="app-version">v1.3.0</span>
           </span>
-          <span class="brand-sub">認定資格 学習ダッシュボード ・ 更新: <span id="app-updated-at">2026/12/31 00:27 JST</span></span>
+          <span class="brand-sub">認定資格 学習ダッシュボード ・ 更新: <span id="app-updated-at">2026/12/31 00:31 JST</span></span>
         </span>
       </button>
 
@@ -2458,9 +2458,9 @@
         id: "claude-code-foundations",
         provider: "claude",
         level: "Foundations",
-        name: "Claude Code Foundations",
-        description: "Claude Code の基本操作、CLAUDE.md 設計、コンテキスト管理と安全な実行権限設定。",
-        active: false
+        name: "Claude Certified Associate - Foundations",
+        description: "【CCAO-F】非エンジニア向け公式認定。claude.ai の業務活用・出力検証・ワークフロー設計・ガバナンス（2026/12/7 最新6分野準拠）。",
+        active: true
       },
       {
         id: "claude-code-workflow-engineer",
@@ -3827,7 +3827,414 @@
         questions: QUESTIONS_DATA,
         flashcards: FLASHCARDS_DATA
       },
-      ...EXTRA_GCP_CONTENT
+      ...EXTRA_GCP_CONTENT,
+      "claude-code-foundations": {
+      "subtitle": "CCAO-F（2026年12月7日 v1.1 試験ガイド準拠）— 出力検証・ワークフロー・ガバナンス・プロンプト・機能選定・ナレッジ管理",
+      "lectures": [
+            {
+                  "id": "ccao-lec-1",
+                  "chapter": "第1章（配点 20%・最大）",
+                  "title": "出力の評価と品質管理（最重要分野）",
+                  "duration": "目安 9分",
+                  "relatedCategory": "出力の評価と品質管理",
+                  "summary": "CCAO-Fの最大配点分野（20%）。問われるのは「文章を作ること」ではなく、「その文章が正しく、完全で、送っても安全かを見極められる力」です。",
+                  "concepts": [
+                        {
+                              "title": "出力の3段階分類",
+                              "body": "Claude の出力は必ず「そのまま使える」「修正が必要」「人による修正が必要（エスカレーション）」に分類して判断します。"
+                        },
+                        {
+                              "title": "独立した検証の原則",
+                              "body": "「Claude 自身に正しいか確認させる」だけでは独立した検証になりません。出典や数値は必ず元資料（一次情報）で裏付けを取ります。"
+                        },
+                        {
+                              "title": "正確な計算はコード実行",
+                              "body": "合計・比率・集計などの正確な数値計算が必要な場面では、文章での暗算に任せず「コード実行による分析」で結果を算出します。"
+                        },
+                        {
+                              "title": "レビュー深さと調整",
+                              "body": "社外向け・法務・金額を含む重要成果物は深いレビューと人による承認を必須にし、目的に合う形式・トーンへ調整します。"
+                        }
+                  ],
+                  "table": {
+                        "headers": [
+                              "検証シナリオ",
+                              "NGな対応",
+                              "CCAO-Fで正解となる対応"
+                        ],
+                        "rows": [
+                              [
+                                    "数値・引用の確認",
+                                    "Claudeに「本当に合ってますか？」と聞く",
+                                    "元資料・一次情報との独立照合を行う"
+                              ],
+                              [
+                                    "表計算・集計処理",
+                                    "LLMのテキスト回答の暗算をそのまま使う",
+                                    "コード実行（分析）で正確に計算する"
+                              ],
+                              [
+                                    "高リスクな社外文書",
+                                    "出力をそのまま顧客へ自動送信",
+                                    "人によるレビューとエスカレーションを通す"
+                              ]
+                        ]
+                  },
+                  "examTips": [
+                        "CCAO-Fは「生成力」より「検証力（Discernment）」が最大の合否分かれ目。",
+                        "試験基本情報: 70問（採点対象60問・非採点10問）/ 120分 / 合格720点(1000点満点) / $99 / 日本語受験可 / 再受験待機 14日→30日→90日。"
+                  ],
+                  "refUrl": "https://preporato.com/ja/blog/claude-certified-associate-foundations-complete-guide-2026"
+            },
+            {
+                  "id": "ccao-lec-2",
+                  "chapter": "第2章（配点 18%）",
+                  "title": "ワークフローの設計と統合（AI Fluency）",
+                  "duration": "目安 8分",
+                  "relatedCategory": "ワークフロー設計と統合",
+                  "summary": "Anthropic の AI Fluency の4つの能力（Delegation・Description・Discernment・Diligence）を土台に、業務ステップを AI / 人 / 人のレビュー へ振り分けます。",
+                  "concepts": [
+                        {
+                              "title": "AI Fluency の4能力",
+                              "body": "Delegation（委任設計）・Description（明確な指示）・Discernment（出力の見極め）・Diligence（責任と倫理的配慮）の4つが軸です。"
+                        },
+                        {
+                              "title": "委任の判断基準",
+                              "body": "各ステップを「元に戻せるか（可逆性）」「重要度」「人の判断や共感が必要か」「説明責任の所在」で評価し、AIと人の役割を分けます。"
+                        },
+                        {
+                              "title": "エンドツーエンド成果物設計",
+                              "body": "単発の質問で終わらず、入力整理→下書き→検証→最終仕上げ→共有までの反復可能なワークフローを設計します。"
+                        },
+                        {
+                              "title": "機能に関するコミュニケーション",
+                              "body": "チームメンバーに対してAIに任せる範囲・人間が確認する範囲・禁止事項を明確に共有して運用を定着させます。"
+                        }
+                  ],
+                  "table": {
+                        "headers": [
+                              "業務特性",
+                              "最適な担当",
+                              "理由"
+                        ],
+                        "rows": [
+                              [
+                                    "可逆・定型・下書き作成",
+                                    "AIが実行（簡易確認）",
+                                    "やり直しやすく効率化効果が大きい"
+                              ],
+                              [
+                                    "重要判断・数値を含む資料",
+                                    "AIが下書き＋人がレビュー",
+                                    "説明責任と正確性を担保"
+                              ],
+                              [
+                                    "謝罪・人事評価・共感が必要",
+                                    "人が主体的に担う",
+                                    "倫理・共感・最終責任は人間にある"
+                              ]
+                        ]
+                  },
+                  "examTips": [
+                        "「不可逆で説明責任が重いステップ」をAI完全自動化にする選択肢は不正解。"
+                  ],
+                  "refUrl": "https://note.com/itozisan/n/n084703cdfb75"
+            },
+            {
+                  "id": "ccao-lec-3",
+                  "chapter": "第3章（配点 17%）",
+                  "title": "責任ある利用・データ保護・ガバナンス",
+                  "duration": "目安 8分",
+                  "relatedCategory": "データ保護とガバナンス",
+                  "summary": "ユースケースの適切性判断、アップロード前の個人情報匿名化、シークレットチャットの正しい理解、ポリシー不足 vs 研修不足の見極めが問われます。",
+                  "concepts": [
+                        {
+                              "title": "ユースケース3分類",
+                              "body": "業務でのAI利用を「適切」「安全策（匿名化・レビュー等）があれば適切」「不適切（禁止・高リスク）」に分類して判断します。"
+                        },
+                        {
+                              "title": "アップロード前の匿名化",
+                              "body": "氏名・住所・給与・顧客IDなどの個人情報（PII）や機密情報は、Claude へ渡す前にマスキング・匿名化または削除します。"
+                        },
+                        {
+                              "title": "シークレットチャットの限界",
+                              "body": "シークレットチャットは「会話履歴やメモリに残さない」機能であり、入力データそのものの機密性や社内持ち出し規定を免除するものではありません。"
+                        },
+                        {
+                              "title": "ポリシー不足 vs 研修不足",
+                              "body": "ルール自体が存在しないなら「ポリシー策定」、ルールがあるのに違反が起きているなら「研修・周知の強化」と原因を切り分けます。"
+                        }
+                  ],
+                  "examTips": [
+                        "「シークレットチャットだから個人情報をそのまま入れてOK」は典型的なひっかけ不正解。",
+                        "「誰かが無断で違反した」場面でルール有無を確認し、ポリシー不足と研修不足を混同しない。"
+                  ],
+                  "refUrl": "https://preporato.com/ja/blog/claude-certified-associate-foundations-complete-guide-2026"
+            },
+            {
+                  "id": "ccao-lec-4",
+                  "chapter": "第4章（配点 15%）",
+                  "title": "タスク定義とプロンプト作成・診断",
+                  "duration": "目安 7分",
+                  "relatedCategory": "タスク定義とプロンプト",
+                  "summary": "役割・文脈・タスク・出力形式・前提情報の構造化と、うまくいかない出力の「4つの原因切り分け」による反復改善を学びます。",
+                  "concepts": [
+                        {
+                              "title": "良質な指示の5要素",
+                              "body": "①役割（Role）②文脈（Context）③タスク（依頼内容）④出力形式（表・箇条書き等）⑤Claudeが知らない前提情報・制約条件。"
+                        },
+                        {
+                              "title": "タスクの分解と順序付け",
+                              "body": "複雑な成果物は1回で全部書かせず、構成案→骨子確認→ドラフト→推敲のようにステップを分けて品質を高めます。"
+                        },
+                        {
+                              "title": "失敗原因の4分類",
+                              "body": "期待外れの出力が出たら「①文脈の不足 ②あいまいな指示 ③制約の欠如 ④タスクに合わない進め方」のどれかを診断します。"
+                        },
+                        {
+                              "title": "直す / やり直す / 進め方を変える",
+                              "body": "軽微な不足なら追加指示で修正、前提が崩れていれば新規チャットでやり直し、機能ミスマッチなら進め方自体を変更します。"
+                        }
+                  ],
+                  "examTips": [
+                        "旧版で独立していた「トラブルシューティング」の内容は、このプロンプト診断と第6章の設定劣化に統合されています。"
+                  ],
+                  "refUrl": "https://preporato.com/ja/blog/claude-certified-associate-foundations-complete-guide-2026"
+            },
+            {
+                  "id": "ccao-lec-5",
+                  "chapter": "第5章（配点 15%）",
+                  "title": "機能・モデル・コンテキストの選択",
+                  "duration": "目安 7分",
+                  "relatedCategory": "機能・モデル・コンテキスト",
+                  "summary": "チャット・Projects・Artifacts・リサーチ・コード実行・Skills・コネクタ・メモリから目的に合う最小十分な組み合わせを選び、モデルとエフォートも最適化します。",
+                  "concepts": [
+                        {
+                              "title": "claude.ai 主要機能の使い分け",
+                              "body": "単発相談＝チャット、継続案件＝Projects、成果物の独立表示/編集＝Artifacts、調査統合＝リサーチ、厳密な集計＝コード実行。"
+                        },
+                        {
+                              "title": "モデルとエフォートの選択",
+                              "body": "全タスクで最上位・高エフォートを使うのではなく、単純な分類・要約・定型作業は高速・低コストなモデルや低いエフォートで十分か見極めます。"
+                        },
+                        {
+                              "title": "メモリ管理の習慣",
+                              "body": "メモリは定期的に中身を見直し、古くなった情報や誤った前提は編集・削除して回答品質の汚染を防ぎます。"
+                        },
+                        {
+                              "title": "料金・数値暗記は不要",
+                              "body": "試験ではコンテキスト長や料金の厳密な数値暗記ではなく、業務シナリオでの最適な選び方・判断力が問われます。"
+                        }
+                  ],
+                  "examTips": [
+                        "「速く安いモデル／低いエフォートで十分な場面を選ぶ」ことが最新ガイドで明示的に問われる。"
+                  ],
+                  "refUrl": "https://preporato.com/ja/blog/claude-certified-associate-foundations-complete-guide-2026"
+            },
+            {
+                  "id": "ccao-lec-6",
+                  "chapter": "第6章（配点 15%）",
+                  "title": "設定とナレッジ管理・品質劣化の診断",
+                  "duration": "目安 7分",
+                  "relatedCategory": "設定とナレッジ管理",
+                  "summary": "要件を「指示・ナレッジ・Skill」のどこに置くべきかを整理し、無関係な業務を分離し、順調だったProjectの品質が落ちた原因を切り分けます。",
+                  "concepts": [
+                        {
+                              "title": "指示 / ナレッジ / Skill の配置",
+                              "body": "常に効かせる短い方針＝Project指示、参照する資料＝ナレッジ/コネクタ、繰り返し使う定型手順＝Skill に整理します。"
+                        },
+                        {
+                              "title": "Project の適切な分離",
+                              "body": "無関係な業務や異なる顧客の資料を1つのProjectに混在させると、誤参照や文脈の汚染が起きるため別Projectへ分けます。"
+                        },
+                        {
+                              "title": "品質劣化の4原因切り分け",
+                              "body": "以前うまく動いていたProjectの精度が低下したら「①指示の肥大化/矛盾 ②古いナレッジ ③Skillのバージョン ④たまったメモリ」を順に確認します。"
+                        },
+                        {
+                              "title": "3週間学習プラン（推奨）",
+                              "body": "第1週: 試験ガイド＆AI Fluency/Claude 101＋実機操作 → 第2週: 配点上位3分野（出力評価・WF・ガバナンス）集中 → 第3週: 時間計測して75%以上安定。"
+                        }
+                  ],
+                  "examTips": [
+                        "「以前はうまくいっていたProjectが急に不正確になった」→ いきなり作り直さず、古いナレッジ・指示・Skill版・メモリを順に点検する。"
+                  ],
+                  "refUrl": "https://preporato.com/ja/blog/claude-certified-associate-foundations-complete-guide-2026"
+            }
+      ],
+      "questions": [
+            {
+                  "id": "ccao-q1",
+                  "category": "出力の評価と品質管理",
+                  "question": "マーケティング資料の下書きで、Claude が業界レポートの数値を引用した文章を生成しました。社外へ公開する前の最も適切な検証アプローチはどれですか？",
+                  "choices": [
+                        "同じチャット内で Claude に「この数値は本当に正しいですか？」と尋ねて問題なければ公開する",
+                        "引用された出典や数値を元資料（一次情報）と独立に照合し、不確かな箇所は修正またはエスカレーションする",
+                        "文章の語調が自然であれば数値の正確性も高いと判断しそのまま公開する",
+                        "別の雑談チャットを開いて同じ文章の感想を聞く"
+                  ],
+                  "answerIndex": 1,
+                  "explanation": "Claude 自身に正誤を確認させるだけでは独立した検証になりません。数値・事実・出典は必ず一次情報（元資料）で照合し、そのまま使える／修正が必要／人による修正が必要に分類して判断します。",
+                  "keyPoint": "独立した検証＝元資料（一次情報）との直接照合。"
+            },
+            {
+                  "id": "ccao-q2",
+                  "category": "出力の評価と品質管理",
+                  "question": "営業データ（CSV）をもとに部門別の売上合計と前年比の正確な計算結果を作成したい場合、最も信頼性の高い進め方はどれですか？",
+                  "choices": [
+                        "Claude に通常のテキスト生成で暗算させる",
+                        "コード実行によるデータ分析機能を使い、計算結果を出力・検算する",
+                        "概算値だけを生成させてそのまま取締役会資料に貼る",
+                        "ランダムに数行だけ抜き出して平均する"
+                  ],
+                  "answerIndex": 1,
+                  "explanation": "厳密な数値計算や集計が必要な場面では、文章生成の推測に頼らずコード実行（分析）でプログラム的に算出・確認するのが正解です。",
+                  "keyPoint": "正確な集計・計算＝コード実行による分析。"
+            },
+            {
+                  "id": "ccao-q3",
+                  "category": "ワークフロー設計と統合",
+                  "question": "採用・人事ワークフローにおいて、AI に委任するステップと人間が主体で担うべきステップの分け方として最も適切なものはどれですか？",
+                  "choices": [
+                        "最終的な不採用決定とフィードバック送信まで含めて完全にAIへ任せる",
+                        "求人票の下書き作成や日程調整文面はAIに任せ、評価判断・合否決定・配慮が必要な連絡は人間が担う（レビュー・説明責任を保持）",
+                        "個人情報を含む全応募書類を無確認で外部へ自動共有する",
+                        "可逆で定型的な要約作業も含めてAIの利用を全面禁止する"
+                  ],
+                  "answerIndex": 1,
+                  "explanation": "AI Fluency の Delegation / Discernment の原則では、可逆性・重要度・共感の必要性・説明責任の所在で役割分担を決めます。合否判断のような高リスク・説明責任が重い工程は人間が担います。",
+                  "keyPoint": "高リスク・共感・説明責任がある工程＝人間が担う。"
+            },
+            {
+                  "id": "ccao-q4",
+                  "category": "データ保護とガバナンス",
+                  "question": "人事担当者が「氏名と給与を含む社員一覧」を Claude にアップロードして傾向を分析したいと考えています。シークレットチャットを使えばそのままアップロードしてもよいですか？",
+                  "choices": [
+                        "はい。シークレットチャットは完全な匿名化と暗号化を代行するため生データをそのまま上げてよい",
+                        "いいえ。シークレットチャットは履歴やメモリに残さない機能にすぎず、アップロード前に氏名などの個人情報を匿名化・削除する対応が別途必要",
+                        "はい。社内ポリシーを確認する必要はない",
+                        "いいえ。あらゆる集計業務でAIを使うことが一律禁止されている"
+                  ],
+                  "answerIndex": 1,
+                  "explanation": "シークレットチャットは「会話履歴やメモリに残さない」ための機能であり、入力したデータそのものの保護・匿名化の代わりにはなりません。PII はアップロード前に必ず匿名化・マスキングします。",
+                  "keyPoint": "シークレットチャット＝履歴/メモリ非保存（匿名化の代替ではない）。"
+            },
+            {
+                  "id": "ccao-q5",
+                  "category": "データ保護とガバナンス",
+                  "question": "社内ルール（AI利用ポリシー）は既に明確に定められているにもかかわらず、複数の社員が機密データを無断で入力していることが分かりました。最初に打つべき最も適切な対策はどれですか？",
+                  "choices": [
+                        "既存のポリシーは存在しないものとして白紙から書き直す",
+                        "「ポリシー不足」ではなく「研修・周知不足」と切り分け、具体例を含むトレーニングと再周知を実施する",
+                        "問題が起きなかったことにして放置する",
+                        "該当社員にだけ口頭で注意し、組織全体への共有は一切しない"
+                  ],
+                  "answerIndex": 1,
+                  "explanation": "CCAO-F では「ルール自体がない（ポリシー不足）」のか、「あるのに守られていない（研修・周知不足）」のかを見分けるガバナンス判断が問われます。",
+                  "keyPoint": "ルール既存なのに違反多発＝研修・周知の強化。"
+            },
+            {
+                  "id": "ccao-q6",
+                  "category": "タスク定義とプロンプト",
+                  "question": "Claude への依頼で「社内向けの企画案を作って」とだけ入力した結果、的外れな内容が返ってきました。最も効果的に改善する次のアクションはどれですか？",
+                  "choices": [
+                        "同じ短いプロンプトを3回連続で送り直す",
+                        "役割・文脈・出力形式・制約条件（ターゲットや予算感などClaudeが知らない前提情報）を補い、必要なら段階に分解する",
+                        "英語に機械翻訳して同じ曖昧な指示を送る",
+                        "すべての社内文書を整理せずに丸ごと貼り付ける"
+                  ],
+                  "answerIndex": 1,
+                  "explanation": "失敗の原因が「文脈の不足」「あいまいな指示」「制約の欠如」にあるため、5要素（役割・文脈・タスク・形式・前提情報）を明確化して反復改善します。",
+                  "keyPoint": "指示改善は「役割・文脈・タスク・形式・前提情報」の明確化。"
+            },
+            {
+                  "id": "ccao-q7",
+                  "category": "機能・モデル・コンテキスト",
+                  "question": "大量の定型メールを「問い合わせ種別（請求・技術・解約）に3分類する」だけの単純タスクを処理する場合、モデルとエフォート選択の考え方として最も適切なものはどれですか？",
+                  "choices": [
+                        "常に最も高価・低速な最上位モデルと最大エフォートを使用する",
+                        "分類精度が十分満たせる高速・低コストなモデルや低いエフォートを選択する",
+                        "毎回リサーチ機能を最大で動かす",
+                        "プロジェクト指示を10万文字に増やしてから分類する"
+                  ],
+                  "answerIndex": 1,
+                  "explanation": "CCAO-F ではコスト・速度・品質のバランスを見て、単純なタスクには速く安いモデルや低いエフォートで十分かを見極める判断力が明示的に問われます。",
+                  "keyPoint": "単純タスク＝高速・低コストモデル／低エフォートを活用。"
+            },
+            {
+                  "id": "ccao-q8",
+                  "category": "設定とナレッジ管理",
+                  "question": "以前は高品質な出力が出ていたチーム共有の Project で、最近になって古い料金表や誤った用語が混ざるようになりました。最初に点検すべき原因切り分けとして最も適切なものはどれですか？",
+                  "choices": [
+                        "すぐにアカウントを削除して作り直す",
+                        "Project の指示・アップロード済みの古いナレッジ・Skill のバージョン・蓄積されたメモリを順に確認し、古い/誤った情報を更新・削除する",
+                        "出力形式を箇条書きから表に変えるだけで放置する",
+                        "すべての業務を1つの巨大Projectに統合する"
+                  ],
+                  "answerIndex": 1,
+                  "explanation": "順調だった設定の品質劣化（ドリフト）は、①指示の矛盾 ②古いナレッジ ③Skillのバージョン ④たまったメモリ のいずれかが原因であることが多いため、順番に切り分けてメンテナンスします。",
+                  "keyPoint": "Projectの品質劣化＝指示・古いナレッジ・Skill版・メモリを点検。"
+            }
+      ],
+      "flashcards": [
+            {
+                  "id": "ccao-f1",
+                  "category": "出力の評価と品質管理",
+                  "term": "出力の3段階分類",
+                  "definition": "Claudeの出力を「そのまま使える」「修正が必要」「人による修正が必要（エスカレーション）」に分けて扱う品質管理の基本。",
+                  "tip": "最大配点分野（20%）のコア概念。"
+            },
+            {
+                  "id": "ccao-f2",
+                  "category": "出力の評価と品質管理",
+                  "term": "独立した検証",
+                  "definition": "Claude自身に正誤を確認させるのではなく、元資料・一次情報との照合やコード実行で客観的に検証すること。",
+                  "tip": "数値・出典の確認は必ず一次情報で。"
+            },
+            {
+                  "id": "ccao-f3",
+                  "category": "ワークフロー設計と統合",
+                  "term": "AI Fluency の4能力",
+                  "definition": "Delegation（委任）、Description（明確な指示）、Discernment（出力の見極め）、Diligence（責任・倫理的配慮）。",
+                  "tip": "ワークフロー設計（18%）の土台フレームワーク。"
+            },
+            {
+                  "id": "ccao-f4",
+                  "category": "データ保護とガバナンス",
+                  "term": "シークレットチャットの限界",
+                  "definition": "会話履歴やメモリに保存しない機能であり、共有した個人情報や機密情報そのものを保護・匿名化するものではない。",
+                  "tip": "アップロード前の匿名化が必須。"
+            },
+            {
+                  "id": "ccao-f5",
+                  "category": "データ保護とガバナンス",
+                  "term": "ポリシー不足 vs 研修不足",
+                  "definition": "ルールが無いならポリシー策定、ルールがあるのに守られていないなら研修・周知の強化と原因を切り分ける判断。",
+                  "tip": "ガバナンス問題（17%）の頻出視点。"
+            },
+            {
+                  "id": "ccao-f6",
+                  "category": "タスク定義とプロンプト",
+                  "term": "プロンプト失敗の4原因",
+                  "definition": "①文脈の不足 ②あいまいな指示 ③制約の欠如 ④タスクに合わない進め方。",
+                  "tip": "直す・やり直す・進め方を変える、を切り分ける。"
+            },
+            {
+                  "id": "ccao-f7",
+                  "category": "機能・モデル・コンテキスト",
+                  "term": "モデル / エフォート選定",
+                  "definition": "全タスクで最上位を使うのではなく、要件を満たす範囲で高速・低コストモデルや低エフォートを適切に選ぶ力。",
+                  "tip": "試験では数値暗記より実務判断を問う。"
+            },
+            {
+                  "id": "ccao-f8",
+                  "category": "設定とナレッジ管理",
+                  "term": "設定劣化の4点検項目",
+                  "definition": "Projectの精度低下時は①指示 ②古いナレッジ ③Skillのバージョン ④たまったメモリ を順に確認する。",
+                  "tip": "無関係な業務は別Projectに分離する。"
+            }
+      ]
+}
     };
   </script>
 
@@ -4174,7 +4581,7 @@
           const isPro = targetCert.level === "Professional";
           badgeRow.innerHTML = isPro
             ? `<span class="badge badge-pro-gold">★ PROFESSIONAL</span><span class="badge badge-active"><span class="dot-pulse" aria-hidden="true"></span>ACTIVE</span>`
-            : `<span class="badge badge-active"><span class="dot-pulse" aria-hidden="true"></span>ACTIVE</span><span class="badge badge-purple">Google Cloud ${escapeHtml(targetCert.level)}</span>`;
+            : `<span class="badge badge-active"><span class="dot-pulse" aria-hidden="true"></span>ACTIVE</span><span class="badge badge-purple">${targetCert.provider === "claude" ? "Anthropic Claude" : "Google Cloud"} ${escapeHtml(targetCert.level)}</span>`;
         }
       };
 
@@ -4233,12 +4640,13 @@
           });
         }
         if (state.certFilter === "all" || state.certFilter === "claude") {
+          const claudeActive = claudeCerts.filter((c) => c.active).length;
           sections.push({
             id: "claude",
             iconHtml: "C",
             iconClass: "section-icon-claude",
-            title: "Claude Code 認定資格",
-            subtitle: `${claudeCerts.length}件 準備中`,
+            title: "Claude 認定資格",
+            subtitle: `${claudeActive}件 学習可能 / ${claudeCerts.length - claudeActive}件 準備中`,
             certs: claudeCerts
           });
         }
@@ -4281,7 +4689,7 @@
         "professional-data-engineer": { abbr: "PDE", accent: "#fbbf24", accent2: "#d97706" },
         "professional-cloud-database-engineer": { abbr: "PCDB", accent: "#fbbf24", accent2: "#d97706" },
         "professional-cloud-network-engineer": { abbr: "PCNE", accent: "#fbbf24", accent2: "#d97706" },
-        "claude-code-foundations": { abbr: "CCF", accent: "#c084fc", accent2: "#f59e0b" },
+        "claude-code-foundations": { abbr: "CCAO", accent: "#c084fc", accent2: "#f59e0b" },
         "claude-code-workflow-engineer": { abbr: "CCW", accent: "#a78bfa", accent2: "#fb923c" },
         "claude-code-multi-agent-architect": { abbr: "CMA", accent: "#c084fc", accent2: "#38bdf8" },
         "claude-code-enterprise-governance": { abbr: "CEG", accent: "#f59e0b", accent2: "#a78bfa" }
