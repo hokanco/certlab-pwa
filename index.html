@@ -1779,6 +1779,68 @@
       border-left: 3px solid var(--danger);
     }
 
+    .review-choices {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin: 2px 0;
+    }
+
+    .review-choice {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: rgba(11, 15, 23, 0.52);
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: var(--text-primary);
+      flex-wrap: wrap;
+    }
+
+    .review-choice-body {
+      flex: 1 1 200px;
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .review-choice.is-correct {
+      background: var(--success-soft);
+      border-color: rgba(52, 211, 153, 0.65);
+    }
+
+    .review-choice.is-correct .choice-key {
+      background: var(--success);
+      color: #052016;
+    }
+
+    .review-choice.is-wrong {
+      background: var(--danger-soft);
+      border-color: rgba(251, 113, 133, 0.65);
+    }
+
+    .review-choice.is-wrong .choice-key {
+      background: var(--danger);
+      color: #2b0610;
+    }
+
+    .review-choice.is-dimmed {
+      opacity: 0.58;
+    }
+
+    .review-choice-tags {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+      margin-left: auto;
+      font-size: 11px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
     /* ---------- Certification Badges ---------- */
     .cert-card-head {
       display: flex;
@@ -2020,9 +2082,9 @@
         <span class="brand-text">
           <span class="brand-title-row">
             <span class="brand-title">CertLab</span>
-            <span class="version-badge" id="app-version">v1.3.0</span>
+            <span class="version-badge" id="app-version">v1.4.0</span>
           </span>
-          <span class="brand-sub">認定資格 学習ダッシュボード ・ 更新: <span id="app-updated-at">2026/12/31 00:31 JST</span></span>
+          <span class="brand-sub">認定資格 学習ダッシュボード ・ 更新: <span id="app-updated-at">2026/12/31 21:14 JST</span></span>
         </span>
       </button>
 
@@ -5012,12 +5074,15 @@
           let cls = "choice-btn";
           let statusLabel = "";
           if (state.revealedAnswer) {
-            if (idx === q.answerIndex) {
+            if (idx === q.answerIndex && idx === state.selectedChoice) {
+              cls += " is-correct";
+              statusLabel = `<span class="choice-status" style="color:var(--success)">✓ 正解・あなたの選択</span>`;
+            } else if (idx === q.answerIndex) {
               cls += " is-correct";
               statusLabel = `<span class="choice-status" style="color:var(--success)">✓ 正解</span>`;
             } else if (idx === state.selectedChoice) {
               cls += " is-wrong";
-              statusLabel = `<span class="choice-status" style="color:var(--danger)">✕ 選択</span>`;
+              statusLabel = `<span class="choice-status" style="color:var(--danger)">✕ あなたの選択</span>`;
             } else {
               cls += " is-dimmed";
             }
@@ -6393,6 +6458,32 @@
             </div>
             <div style="font-weight:700;font-size:14.5px;line-height:1.55;">
               ${escapeHtml(item.question.question)}
+            </div>
+            <div class="review-choices" aria-label="選択肢一覧">
+              ${item.question.choices.map((choice, cIdx) => {
+                const isAns = cIdx === item.question.answerIndex;
+                const isChosen = cIdx === item.chosen;
+                let cls = "review-choice";
+                const tags = [];
+                if (isAns) {
+                  cls += " is-correct";
+                  tags.push(`<span class="badge badge-success">✓ 正解</span>`);
+                }
+                if (isChosen) {
+                  if (!isAns) cls += " is-wrong";
+                  tags.push(isAns
+                    ? `<span class="badge badge-active">あなたの選択</span>`
+                    : `<span class="badge badge-danger">✕ あなたの選択</span>`);
+                }
+                if (!isAns && !isChosen) cls += " is-dimmed";
+                return `
+                  <div class="${cls}">
+                    <span class="choice-key">${keys[cIdx] || cIdx + 1}</span>
+                    <span class="review-choice-body">${escapeHtml(choice)}</span>
+                    ${tags.length ? `<span class="review-choice-tags">${tags.join("")}</span>` : ""}
+                  </div>
+                `;
+              }).join("")}
             </div>
             <div style="font-size:13px;color:var(--text-secondary);line-height:1.65;white-space:pre-line;">
               ${escapeHtml(item.question.explanation)}
