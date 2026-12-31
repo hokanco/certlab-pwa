@@ -2082,9 +2082,9 @@
         <span class="brand-text">
           <span class="brand-title-row">
             <span class="brand-title">CertLab</span>
-            <span class="version-badge" id="app-version">v1.4.0</span>
+            <span class="version-badge" id="app-version">v1.5.0</span>
           </span>
-          <span class="brand-sub">認定資格 学習ダッシュボード ・ 更新: <span id="app-updated-at">2026/12/31 21:14 JST</span></span>
+          <span class="brand-sub">認定資格 学習ダッシュボード ・ 更新: <span id="app-updated-at">2026/12/31 23:44 JST</span></span>
         </span>
       </button>
 
@@ -5681,9 +5681,36 @@
       document.getElementById("btn-close-pdf").addEventListener("click", () => pdfDialog.close());
       pdfDialog.addEventListener("close", closePdfViewer);
 
+      // ---------- Default Built-in NotebookLM / Manga Links ----------
+      const DEFAULT_CERT_MANGA_LINKS = {
+        "professional-agentic-architect": {
+          type: "url",
+          url: "https://notebooklm.link.google/uFaI0ioW4p6w",
+          title: "Professional Agentic Architect 解説マンガ（NotebookLM）",
+          isDefault: true
+        }
+      };
+
+      const isExternalOnlyLink = (meta) => {
+        if (!meta || meta.type !== "url" || !meta.url) return false;
+        return meta.url.includes("notebooklm.link.google") || meta.url.includes("notebooklm.google.com");
+      };
+
+      const getEffectiveLecturePdf = (lectureId) => {
+        const custom = state.progress.lecturePdfs?.[lectureId];
+        if (custom) {
+          return custom.removed ? null : custom;
+        }
+        return DEFAULT_CERT_MANGA_LINKS[state.activeCertId] || null;
+      };
+
       const openMangaPdf = async (lecture) => {
-        const meta = state.progress.lecturePdfs?.[lecture.id];
+        const meta = getEffectiveLecturePdf(lecture.id);
         if (!meta) return;
+        if (isExternalOnlyLink(meta)) {
+          window.open(meta.url, "_blank", "noopener,noreferrer");
+          return;
+        }
 
         pdfDialogTitle.textContent = meta.title || `${lecture.chapter} マンガPDF`;
         if (meta.type === "file") {
@@ -5784,11 +5811,11 @@
         const donePct = Math.round((doneCount / state.lectures.length) * 100);
         const current = state.lectures[state.lectureIndex] || state.lectures[0];
         const isDone = Boolean(completedMap[current.id]);
-        const currentPdf = pdfMap[current.id] || null;
+        const currentPdf = getEffectiveLecturePdf(current.id);
 
         const navHtml = state.lectures.map((lec, idx) => {
           const lecDone = Boolean(completedMap[lec.id]);
-          const hasPdf = Boolean(pdfMap[lec.id]);
+          const hasPdf = Boolean(getEffectiveLecturePdf(lec.id));
           return `
             <button type="button" class="lecture-nav-btn" data-lec-index="${idx}" aria-current="${idx === state.lectureIndex ? "true" : "false"}">
               <span>
@@ -5849,18 +5876,20 @@
             <div class="manga-pdf-meta">
               <div class="manga-pdf-title">
                 <span>📘 ${escapeHtml(currentPdf.title)}</span>
-                <span class="badge badge-purple">GeminiNOTE マンガPDF</span>
+                <span class="badge badge-purple">${isExternalOnlyLink(currentPdf) ? "NotebookLM マンガ" : "GeminiNOTE マンガPDF"}</span>
               </div>
               <p class="manga-pdf-desc">
                 ${currentPdf.type === "file"
                   ? `ローカル保存済み: ${escapeHtml(currentPdf.name)}（約 ${currentPdf.sizeKB} KB）`
-                  : `外部リンク: ${escapeHtml(currentPdf.url)}`}
+                  : `リンク先: ${escapeHtml(currentPdf.url)}`}
               </p>
             </div>
             <div class="manga-pdf-actions">
-              <button type="button" class="btn btn-primary btn-sm" id="btn-pdf-view">👁 マンガPDFを開く</button>
+              ${isExternalOnlyLink(currentPdf)
+                ? `<a class="btn btn-primary btn-sm" href="${escapeHtml(currentPdf.url)}" target="_blank" rel="noopener noreferrer">↗ NotebookLM でマンガを開く</a>`
+                : `<button type="button" class="btn btn-primary btn-sm" id="btn-pdf-view">👁 マンガPDFを開く</button>`}
               <button type="button" class="btn btn-sm" id="btn-pdf-relink">差し替え</button>
-              <button type="button" class="btn btn-danger-ghost btn-sm" id="btn-pdf-remove">解除</button>
+              ${currentPdf.isDefault ? "" : `<button type="button" class="btn btn-danger-ghost btn-sm" id="btn-pdf-remove">解除</button>`}
             </div>
           </div>
         ` : `
